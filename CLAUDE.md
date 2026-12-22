@@ -165,7 +165,7 @@ In development mode, the app connects to Firebase emulators automatically (Auth:
 ## CI/CD
 
 - **On push to `main`**: GitHub Actions builds and deploys to Firebase Hosting (project `metis-57c1f`, live channel)
-- **On pull request**: GitHub Actions builds and creates a Firebase Hosting preview deployment (project `tique-fb79a`)
+- **On pull request**: GitHub Actions builds and creates a Firebase Hosting preview deployment (project `metis-57c1f`)
 - Build step: `bun install --frozen-lockfile && bun run build`
 - Firebase secrets are stored in GitHub repository secrets
 

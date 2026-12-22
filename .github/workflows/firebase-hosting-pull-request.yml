@@ -16,11 +16,11 @@ jobs:
       VITE_FB_MESSAGING_SENDER_ID: ${{ secrets.FB_MESSAGING_SENDER_ID }}
       VITE_FB_APP_ID: ${{ secrets.FB_APP_ID }}
     steps:
-      - uses: actions/checkout@v2
+      - uses: actions/checkout@v4
       - uses: oven-sh/setup-bun@v2
       - run: bun install --frozen-lockfile && bun run build
       - uses: FirebaseExtended/action-hosting-deploy@v0
         with:
           repoToken: "${{ secrets.GITHUB_TOKEN }}"
-          firebaseServiceAccount: "${{ secrets.FIREBASE_SERVICE_ACCOUNT_TIQUE_FB79A }}"
-          projectId: tique-fb79a
+          firebaseServiceAccount: "${{ secrets.FIREBASE_SERVICE_ACCOUNT_METIS_57C1F }}"
+          projectId: metis-57c1f
