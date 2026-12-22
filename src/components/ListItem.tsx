@@ -1,9 +1,9 @@
-import { ListItem as ListItemType } from "@/types";
 import { draggable } from "@atlaskit/pragmatic-drag-and-drop/element/adapter";
 import clsx from "clsx";
 import { TrashIcon } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import invariant from "tiny-invariant";
+import type { ListItem as ListItemType } from "@/types";
 import { Button } from "./ui/button";
 import { Checkbox } from "./ui/checkbox";
 
@@ -40,7 +40,7 @@ const ListItem = ({
     <div
       className={clsx(
         "flex items-center",
-        isDragging && "opacity-50 p-2 rounded-md"
+        isDragging && "opacity-50 p-2 rounded-md",
       )}
       ref={listItemRef}
     >

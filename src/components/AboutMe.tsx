@@ -1,10 +1,10 @@
-import React from "react";
-import { Button } from "./ui/button";
-import { Mail, Download } from "lucide-react";
+import { Download, Mail } from "lucide-react";
+import type React from "react";
+import cv from "@/assets/CV.pdf";
 import linkedInIcon from "@/assets/linkedin.svg";
 
 import photo from "@/assets/photo.jpeg";
-import cv from "@/assets/CV.pdf";
+import { Button } from "./ui/button";
 
 interface AboutMeProps {
   name?: string;
@@ -66,6 +66,7 @@ const AboutMe: React.FC<AboutMeProps> = ({
         <div className="flex items-center justify-center space-x-3">
           <Mail className="w-5 h-5 text-gray-600 dark:text-gray-400" />
           <button
+            type="button"
             onClick={handleEmailClick}
             className="text-blue-600 dark:text-blue-400 hover:text-blue-800 dark:hover:text-blue-300 transition-colors duration-200 text-sm"
           >
@@ -81,6 +82,7 @@ const AboutMe: React.FC<AboutMeProps> = ({
             className="w-5 h-5 text-gray-600 dark:text-gray-400"
           />
           <button
+            type="button"
             onClick={handleLinkedInClick}
             className="text-blue-600 dark:text-blue-400 hover:text-blue-800 dark:hover:text-blue-300 transition-colors duration-200 text-sm"
           >
