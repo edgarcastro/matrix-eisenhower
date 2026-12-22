@@ -7,7 +7,7 @@ import ListComponent from "./components/List";
 import Navbar from "./components/Navbar";
 import { auth } from "./firebase";
 import { useAuth } from "./hooks/useAuth";
-import { EisenhowerList, List } from "./types";
+import type { EisenhowerList, List } from "./types";
 
 const initialLists: EisenhowerList = [
   {
@@ -55,21 +55,21 @@ function App() {
 
   const handleWriteLists = React.useCallback(
     (lists: EisenhowerList) => {
-      if (isAuthenticated) {
-        const userId = auth.currentUser!.uid;
+      if (isAuthenticated && auth.currentUser) {
+        const userId = auth.currentUser.uid;
         writeEisenhowerList(userId, lists);
       }
     },
-    [isAuthenticated]
+    [isAuthenticated],
   );
 
   useEffect(() => {
     const fetchLists = async () => {
-      if (!isAuthenticated) {
+      if (!isAuthenticated || !auth.currentUser) {
         setListsLoaded(true);
         return;
       }
-      const userId = auth.currentUser!.uid;
+      const userId = auth.currentUser.uid;
       const listValue = await readEisenhowerList(userId);
       const list = listValue?.list;
       if (list) {
@@ -77,7 +77,7 @@ function App() {
           return prevLists.map((prevList) => {
             // update only items
             const updated = list.find((l: List) => l.id === prevList.id);
-            if (updated && updated.items) {
+            if (updated?.items) {
               return {
                 ...prevList,
                 items: updated.items,
@@ -108,19 +108,19 @@ function App() {
               : {
                   ...list,
                   items: list.items?.filter((item) => item.id !== sourceItemId),
-                }
+                },
           )
           .map((list) =>
             list.id === destinationListId
               ? { ...list, items: [...(list.items || []), sourceItem] }
-              : list
+              : list,
           );
 
         handleWriteLists(newLists);
         return newLists;
       });
     },
-    [handleWriteLists]
+    [handleWriteLists],
   );
 
   const handleCompleteChange = (listId: string, itemId: string) => {
@@ -132,10 +132,10 @@ function App() {
               items: list.items?.map((item) =>
                 item.id === itemId
                   ? { ...item, completed: !item.completed }
-                  : item
+                  : item,
               ),
             }
-          : list
+          : list,
       );
 
       handleWriteLists(newLists);
@@ -154,7 +154,7 @@ function App() {
                 { id: uuidv4(), text: itemText, completed: false },
               ],
             }
-          : list
+          : list,
       );
 
       handleWriteLists(newLists);
@@ -167,7 +167,7 @@ function App() {
       const newLists = prevLists.map((list) =>
         list.id === listId
           ? { ...list, items: list.items?.filter((item) => item.id !== itemId) }
-          : list
+          : list,
       );
 
       handleWriteLists(newLists);
@@ -190,7 +190,7 @@ function App() {
         handleMoveItem(sourceListId, destinationListId, sourceItemId);
       },
     });
-  }, [lists, handleMoveItem]);
+  }, [handleMoveItem]);
 
   return (
     <div className="flex flex-col gap-2 h-screen">

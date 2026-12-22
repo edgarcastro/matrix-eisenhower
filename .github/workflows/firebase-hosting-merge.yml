@@ -11,9 +11,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with:
-          node-version-file: ".nvmrc"
+      - uses: oven-sh/setup-bun@v2
       - run: |
           touch .env
           echo VITE_FB_ANALYTICS_ENABLED=$FB_ANALYTICS_ENABLED >> .env
@@ -33,9 +31,7 @@ jobs:
           FB_PROJECT_ID: ${{ secrets.FB_PROJECT_ID }}
           FB_APP_ID: ${{ secrets.FB_APP_ID }}
           FB_MEASUREMENT_ID: ${{ secrets.FB_MEASUREMENT_ID }}
-      - name: Enable Corepack
-        run: corepack enable
-      - run: yarn && yarn build
+      - run: bun install --frozen-lockfile && bun run build
       - uses: FirebaseExtended/action-hosting-deploy@v0
         with:
           repoToken: "${{ secrets.GITHUB_TOKEN }}"

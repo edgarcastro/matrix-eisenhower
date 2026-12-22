@@ -1,10 +1,10 @@
+import { LockIcon } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import {
   Tooltip,
   TooltipContent,
   TooltipTrigger,
 } from "@/components/ui/tooltip";
-import { LockIcon } from "lucide-react";
 
 export const Share = () => {
   return (

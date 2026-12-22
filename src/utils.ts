@@ -1,4 +1,4 @@
-import { FirebaseError } from "firebase/app";
+import type { FirebaseError } from "firebase/app";
 
 export const formatFirebaseAuthError = (error: FirebaseError): string => {
   switch (error.code) {

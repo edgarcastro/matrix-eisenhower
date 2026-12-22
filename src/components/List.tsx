@@ -1,9 +1,9 @@
-import { ListItem } from "@/types";
-import ListItemComponent from "./ListItem";
-import { useEffect, useRef, useState } from "react";
 import { dropTargetForElements } from "@atlaskit/pragmatic-drag-and-drop/element/adapter";
-import invariant from "tiny-invariant";
 import clsx from "clsx";
+import { useEffect, useRef, useState } from "react";
+import invariant from "tiny-invariant";
+import type { ListItem } from "@/types";
+import ListItemComponent from "./ListItem";
 import { Input } from "./ui/input";
 import { Skeleton } from "./ui/skeleton";
 
@@ -66,8 +66,8 @@ const List = ({
         <Skeleton className="h-8 w-3/4 mx-auto" />
         <Skeleton className="h-10 w-full" />
         <div className="flex flex-col gap-2">
-          {Array.from({ length: 3 }).map((_, index) => (
-            <div key={index} className="flex items-center gap-2">
+          {["skeleton-1", "skeleton-2", "skeleton-3"].map((skeletonId) => (
+            <div key={skeletonId} className="flex items-center gap-2">
               <Skeleton className="h-4 w-4 rounded" />
               <Skeleton className="h-4 flex-1" />
               <Skeleton className="h-8 w-8 rounded" />
@@ -83,7 +83,7 @@ const List = ({
       className={clsx(
         `flex flex-col gap-2 p-2 rounded-md h-50%`,
         isDraggedOver && "opacity-50",
-        styles
+        styles,
       )}
       ref={ListRef}
     >
