@@ -8,8 +8,7 @@ Live: https://metis-57c1f.web.app/
 
 ## Tech Stack
 
-- **Runtime**: Node.js 22.15.0 (see `.nvmrc`)
-- **Package manager**: Yarn 4.10.2 (Corepack-managed, see `.yarnrc.yml`)
+- **Runtime & Package Manager**: Bun (see `bun.lock`)
 - **Framework**: React 19.1.1 with TypeScript 5.8.3 (strict mode)
 - **Bundler**: Vite 7.1.6
 - **Styling**: Tailwind CSS 4.1.13 (via `@tailwindcss/vite` plugin)
@@ -17,19 +16,21 @@ Live: https://metis-57c1f.web.app/
 - **Icons**: Lucide React
 - **Drag & Drop**: Atlaskit Pragmatic Drag and Drop
 - **Backend**: Firebase 12.3.0 (Auth + Realtime Database)
-- **Linting**: ESLint 9.35.0 with typescript-eslint, react-hooks, react-refresh plugins
+- **Linting & Formatting**: Biome 2.6.11 (`biome.json`)
 
 ## Commands
 
 ```bash
-yarn dev          # Start Vite dev server (development mode)
-yarn start        # Start Vite dev server + Firebase emulators concurrently
-yarn build        # TypeScript check + Vite production build (tsc -b && vite build)
-yarn lint         # Run ESLint across the project
-yarn preview      # Preview production build locally
+bun run dev       # Start Vite dev server (development mode)
+bun run start     # Start Vite dev server + Firebase emulators concurrently
+bun run build     # TypeScript check + Vite production build (tsc -b && vite build)
+bun run lint      # Run Biome linter across the project
+bun run format    # Format files with Biome
+bun run check     # Run Biome lint, format, and import sorting checks
+bun run preview   # Preview production build locally
 ```
 
-**Build check**: Always run `yarn build` to validate changes. It runs `tsc -b` first (catches type errors) then `vite build`.
+**Build check**: Always run `bun run build` to validate changes. It runs `tsc -b` first (catches type errors) then `vite build`.
 
 **No test framework** is configured. There are no unit or integration tests in this project.
 
@@ -65,9 +66,18 @@ src/
 ### Data Model
 
 ```typescript
-type ListItem = { id: string; text: string; completed: boolean }
-type List = { id: string; title: string; urgent: boolean; important: boolean; color?: string; darkColor?: string; styles: string; items?: ListItem[] }
-type EisenhowerList = List[]
+type ListItem = { id: string; text: string; completed: boolean };
+type List = {
+  id: string;
+  title: string;
+  urgent: boolean;
+  important: boolean;
+  color?: string;
+  darkColor?: string;
+  styles: string;
+  items?: ListItem[];
+};
+type EisenhowerList = List[];
 ```
 
 Four fixed quadrants with IDs "1"-"4" are defined in `App.tsx` as `initialLists`. Items are stored per-user in Firebase at `lists/{userId}`.
@@ -156,7 +166,7 @@ In development mode, the app connects to Firebase emulators automatically (Auth:
 
 - **On push to `main`**: GitHub Actions builds and deploys to Firebase Hosting (project `metis-57c1f`, live channel)
 - **On pull request**: GitHub Actions builds and creates a Firebase Hosting preview deployment (project `tique-fb79a`)
-- Build step: `yarn && yarn build`
+- Build step: `bun install --frozen-lockfile && bun run build`
 - Firebase secrets are stored in GitHub repository secrets
 
 ## Firebase

@@ -1,6 +1,6 @@
-import { FirebaseOptions, initializeApp } from "firebase/app";
-import { getAuth, connectAuthEmulator } from "firebase/auth";
-import { getDatabase, connectDatabaseEmulator } from "firebase/database";
+import { type FirebaseOptions, initializeApp } from "firebase/app";
+import { connectAuthEmulator, getAuth } from "firebase/auth";
+import { connectDatabaseEmulator, getDatabase } from "firebase/database";
 
 import firebaseConfig from "../firebase.json";
 
@@ -19,6 +19,7 @@ const getConfig: FirebaseOptions = {
 const app = initializeApp(getConfig);
 
 const auth = getAuth(app);
+// biome-ignore lint/correctness/useHookAtTopLevel: Firebase Auth method, not a React hook
 auth.useDeviceLanguage();
 
 const db = getDatabase(app);
@@ -26,12 +27,12 @@ const db = getDatabase(app);
 if (MODE === "development") {
   connectAuthEmulator(
     auth,
-    `http://localhost:${firebaseConfig.emulators.auth.port}`
+    `http://localhost:${firebaseConfig.emulators.auth.port}`,
   );
   connectDatabaseEmulator(
     db,
     "localhost",
-    firebaseConfig.emulators.database.port
+    firebaseConfig.emulators.database.port,
   );
 }
 

@@ -27,7 +27,8 @@ This method helps you focus on what truly matters and avoid getting caught up in
 - **Drag & Drop**: Atlaskit Pragmatic Drag and Drop
 - **Backend**: Firebase 12.3.0 (Authentication & Firestore Database)
 - **Icons**: Lucide React
-- **Package Manager**: Yarn 4.10.2
+- **Package Manager**: Bun
+- **Linting & Formatting**: Biome
 
 ## ✨ Features
 
@@ -43,8 +44,8 @@ This method helps you focus on what truly matters and avoid getting caught up in
 
 ### Prerequisites
 
-- Node.js (v22 or higher)
-- Yarn package manager
+- Bun
+- Node.js (v22 or higher, for Firebase CLI emulators)
 - Firebase account (for authentication and database)
 
 ### Installation
@@ -59,7 +60,7 @@ cd workspace
 2. Install dependencies:
 
 ```bash
-yarn install
+bun install
 ```
 
 3. Set up Firebase configuration:
@@ -72,7 +73,7 @@ yarn install
 #### Development Mode
 
 ```bash
-yarn dev
+bun run dev
 ```
 
 This will start the Vite development server on `http://localhost:5173`
@@ -80,7 +81,7 @@ This will start the Vite development server on `http://localhost:5173`
 #### Development with Firebase Emulators
 
 ```bash
-yarn start
+bun run start
 ```
 
 This runs both the Vite dev server and Firebase emulators concurrently.
@@ -88,7 +89,7 @@ This runs both the Vite dev server and Firebase emulators concurrently.
 #### Build for Production
 
 ```bash
-yarn build
+bun run build
 ```
 
 This compiles TypeScript and builds the production bundle to the `dist` folder.
@@ -96,18 +97,20 @@ This compiles TypeScript and builds the production bundle to the `dist` folder.
 #### Preview Production Build
 
 ```bash
-yarn preview
+bun run preview
 ```
 
 This serves the production build locally for testing.
 
-#### Lint Code
+#### Lint & Format Code
 
 ```bash
-yarn lint
+bun run lint
+bun run format
+bun run check
 ```
 
-Runs ESLint to check code quality.
+Uses Biome to lint, format, and check code quality.
 
 ## 📁 Project Structure
 

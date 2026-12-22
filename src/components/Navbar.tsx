@@ -1,6 +1,6 @@
+import { LogOutIcon } from "lucide-react";
 import { auth } from "@/firebase";
 import { useAuth } from "@/hooks/useAuth";
-import { LogOutIcon } from "lucide-react";
 import { Login } from "./Login";
 import { Share } from "./Share";
 import { Button } from "./ui/button";
