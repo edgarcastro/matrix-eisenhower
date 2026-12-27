@@ -45,7 +45,7 @@ This method helps you focus on what truly matters and avoid getting caught up in
 ### Prerequisites
 
 - Bun
-- Node.js (v22 or higher, for Firebase CLI emulators)
+- Node.js (v26 or higher, for Firebase CLI emulators)
 - Firebase account (for authentication and database)
 
 ### Installation
